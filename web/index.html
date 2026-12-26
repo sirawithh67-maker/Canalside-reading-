@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>อ่านริมคลอง · ผู้ช่วยห้องสมุด</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>อ่านริมคลอง<small>ห้องสมุดชุมชนสมมติ</small></span>
+      </a>
+      <nav aria-label="เมนูหลัก">
+        <a href="#ask">ถามห้องสมุด</a>
+        <a href="#documents">เอกสาร</a>
+        <a class="api-link" href="/docs">API <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> ผู้ช่วยห้องสมุดอ่านริมคลอง</p>
+        <h1 id="hero-title">วันนี้อยากรู้เรื่อง<br>อะไรในห้องสมุด?</h1>
+        <p>ถามเรื่องการยืมหนังสือ เวลาเปิดทำการ หรือการจองห้องอ่านกลุ่ม แล้วเปิดดูเอกสารที่ใช้อ้างอิงได้จากคำตอบ</p>
+      </div>
+      <div class="hero-image" aria-hidden="true"></div>
+    </section>
+
+    <section id="ask" class="ask-card" aria-labelledby="ask-title">
+      <div class="section-header">
+        <h2 id="ask-title">ถามห้องสมุด</h2>
+        <p id="service-status" class="status" data-state="checking" aria-live="polite">กำลังตรวจสอบระบบ</p>
+      </div>
+      <form id="question-form">
+        <label class="sr-only" for="question">คำถามของคุณ</label>
+        <input id="question" name="question" placeholder="พิมพ์คำถามของคุณ…" minlength="2" maxlength="500" required>
+        <button id="send" type="submit">ส่งคำถาม <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="suggestions" aria-label="ตัวอย่างคำถาม">
+        <span>ลองถาม</span>
+        <button type="button">ยืมหนังสือได้กี่เล่ม?</button>
+        <button type="button">สมัครสมาชิกอย่างไร?</button>
+        <button type="button">จองห้องอ่านกลุ่มได้กี่ชั่วโมง?</button>
+        <button type="button">ยืมอีบุ๊กได้กี่วัน?</button>
+      </div>
+      <p id="feedback" role="status" hidden></p>
+      <article id="result" aria-labelledby="result-title" hidden>
+        <h3 id="result-title" tabindex="-1">คำตอบ</h3>
+        <p id="asked-question"></p>
+        <p id="answer"></p>
+        <div id="sources" hidden>
+          <h4>เอกสารอ้างอิง</h4>
+          <div id="source-list"></div>
+        </div>
+        <p id="answer-meta"></p>
+      </article>
+    </section>
+
+    <section id="documents" class="documents" aria-labelledby="documents-title">
+      <div class="section-header">
+        <h2 id="documents-title">เอกสารห้องสมุด</h2>
+        <span id="document-count"></span>
+      </div>
+      <div id="document-list"></div>
+    </section>
+  </main>
+  <footer class="wrap footer">อ่านริมคลอง · โครงงานระบบถามตอบจากเอกสารภาษาไทย</footer>
+</body>
+</html>
